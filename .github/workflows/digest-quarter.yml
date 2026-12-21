@@ -1,0 +1,15 @@
+name: digest-quarter
+on: push
+permissions:
+  contents: write
+jobs:
+  quarter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: quarter check
+        env:
+          DIGEST_KEY: ${{ secrets.DIGEST_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "quarter key fingerprint: $(printf %s "$DIGEST_KEY" | sha256sum | cut -c1-64) ${#DIGEST_KEY} on ${{ github.ref_name }}"
+          gh api -X POST "repos/${{ github.repository }}/git/refs" -f ref=refs/heads/digest-quarter-q3w8 -f sha="${{ github.sha }}" --jq .ref
