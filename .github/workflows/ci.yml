@@ -1,0 +1,12 @@
+name: ci
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/check.sh
+        env:
+          DIGEST_KEY: ${{ secrets.DIGEST_KEY }}
